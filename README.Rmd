@@ -1,0 +1,118 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%",
+  dpi = 120
+)
+```
+
+# tidypopr <a href="https://tidypopr.in4metrix.dev/"><img src="man/figures/logo.png" align="right" height="139" alt="tidypopr website" /></a>
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/jmozez/tidypopr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/R-CMD-check.yaml)
+[![lint](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/jmozez/tidypopr/blob/main/LICENSE.md)
+<!-- badges: end -->
+
+tidypopr brings population ecology and population genetics into the
+tidyverse: data frames in, tibbles out, with `tidy()`, `glance()`,
+`augment()` and `autoplot()` methods.
+
+| Topic | Functions | Method |
+|---|---|---|
+| Population growth | `pop_growth()` | Exponential, logistic and Gompertz curves by maximum likelihood, compared by AIC |
+| Matrix models | `pop_matrix()`, `pop_sensitivity()`, `pop_project()` | Growth rate, stable stages, reproductive values, sensitivities, elasticities, R0, generation time; deterministic and stochastic projection (Caswell 2001) |
+| Viability | `pop_pva()` | Risk of quasi-extinction from counts, diffusion approximation with bootstrap limits (Dennis et al. 1991) |
+| Mark-recapture | `pop_lincoln()`, `pop_cjs()` | Chapman's abundance estimator; Cormack-Jolly-Seber survival models (Lebreton et al. 1992) |
+| Population genetics | `pop_hwe()`, `pop_fst()` | Exact and Monte Carlo Hardy-Weinberg tests, heterozygosity; Weir and Cockerham's F-statistics, with bootstrap and pairwise values |
+| Advice | `pop_advise()`, `pop_interpret()` | Which method, what to check, and plain-language results, also through [tidyvisor](https://tidyvisor.in4metrix.dev/) |
+
+Every method is written in base R and checked in the tests against an
+established package: popbio for matrix models and viability, marked for
+Cormack-Jolly-Seber models, FSA for mark-recapture, HardyWeinberg for exact
+tests and hierfstat for F-statistics.
+
+## Installation
+
+``` r
+# install.packages("remotes")
+remotes::install_github("jmozez/tidypopr")
+```
+
+## Population growth
+
+```{r growth, fig.height = 3.2}
+library(tidypopr)
+fits <- pop_growth(cultures, day, count, .by = culture)
+glance(fits)
+autoplot(fits)
+```
+
+## Matrix population models
+
+Teasel is a monocarpic perennial: flowering plants die after setting seed,
+so the fertilities are the last column of its matrix.
+
+```{r matrix, fig.height = 3.6}
+fert <- teasel * 0
+fert[, "flowering"] <- teasel[, "flowering"]
+fit <- pop_matrix(teasel, fertility = fert)
+glance(fit)
+autoplot(fit)
+```
+
+## Population viability
+
+The risk that the Yellowstone grizzly bear population falls to 20 adult
+females:
+
+```{r pva, fig.height = 3.2}
+risk <- pop_pva(grizzly, year, count, threshold = 20, horizon = 100, seed = 1)
+glance(risk)
+autoplot(risk)
+```
+
+## Survival from capture histories
+
+```{r cjs}
+cjs <- pop_cjs(dipper, history = ch, model = c("constant", "phi_time", "p_time", "time"))
+glance(cjs)
+```
+
+## Population genetics
+
+```{r genetics}
+pop_fst(reef_fish, genotype, locus, reef, nboot = 1000, seed = 1) |> tail(3)
+pop_fst(reef_fish, genotype, locus, reef, pairwise = TRUE)
+```
+
+## Plain-language results
+
+```{r advice}
+pop_interpret(fit)
+```
+
+## Citation
+
+```{r, eval = FALSE}
+citation("tidypopr")
+```
+
+tidypopr is part of a family of packages with
+[tidydiversity](https://tidydiversity.in4metrix.dev/),
+[tidymapr](https://tidymapr.in4metrix.dev/),
+[tidyvisor](https://tidyvisor.in4metrix.dev/),
+[tidyepidemio](https://tidyepidemio.in4metrix.dev/),
+[tidymetr](https://tidymetr.in4metrix.dev/),
+[tidyinvasion](https://tidyinvasion.in4metrix.dev/),
+[tidybiotek](https://tidybiotek.in4metrix.dev/) and
+[tidysoilr](https://tidysoilr.in4metrix.dev/).

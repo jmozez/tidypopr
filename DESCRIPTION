@@ -1,0 +1,53 @@
+Package: tidypopr
+Title: Tidy Population Dynamics for Ecology and Genetics
+Version: 0.1.0
+Authors@R: 
+    person("Jimmy", "Moses", , "jimmy.moses@pnguot.ac.pg", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0003-3342-2384"))
+Description: Pipe-friendly tools for population ecology and population
+    genetics. Fits exponential, logistic and Gompertz growth to count time
+    series by maximum likelihood; analyses stage- and age-structured
+    matrix models (population growth rate, stable stage distribution,
+    reproductive values, sensitivities, elasticities, net reproductive
+    rate and generation time; Caswell 2001, ISBN:0878930965) and projects
+    them, deterministically or stochastically; estimates the risk of
+    quasi-extinction from counts with the diffusion approximation (Dennis
+    et al. 1991 <doi:10.2307/1943004>); estimates abundance from
+    mark-recapture (Chapman 1951) and survival with Cormack-Jolly-Seber
+    models (Lebreton et al. 1992 <doi:10.2307/2937171>); and tests
+    Hardy-Weinberg equilibrium exactly (Wigginton et al. 2005
+    <doi:10.1086/429864>) and estimates F-statistics (Weir and Cockerham
+    1984 <doi:10.2307/2408641>) from genotypes. Results are tibbles with
+    'broom' and 'ggplot2' methods, and the 'tidyvisor' statistical advisor
+    explains them. All methods are written in base R.
+License: MIT + file LICENSE
+URL: https://tidypopr.in4metrix.dev/, https://github.com/jmozez/tidypopr
+BugReports: https://github.com/jmozez/tidypopr/issues
+Depends: 
+    R (>= 4.1.0)
+Imports: 
+    cli (>= 3.6.0),
+    dplyr (>= 1.1.0),
+    generics (>= 0.1.3),
+    ggplot2 (>= 3.4.0),
+    rlang (>= 1.1.0),
+    stats,
+    tibble (>= 3.2.0),
+    tidyselect (>= 1.2.0),
+    utils
+Suggests: 
+    FSA,
+    hierfstat,
+    HardyWeinberg,
+    knitr,
+    marked,
+    popbio,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-NZ
+LazyData: true
+Roxygen: list(markdown = TRUE)
+VignetteBuilder: knitr
+RoxygenNote: 7.3.1

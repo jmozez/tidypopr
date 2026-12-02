@@ -1,0 +1,17 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^data-raw$
+^README\.Rmd$
+^\.github$
+^\.lintr$
+^tidypopr\.Rcheck$
+^tidypopr.*\.tar\.gz$
+^README\.html$
+^Rplots\.pdf$
+^pkgdown$
+^_pkgdown\.yml$
+^docs$
+^vercel\.json$
+^\.vercelignore$
+^vignettes/articles$

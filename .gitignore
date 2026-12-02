@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Rdata
+.httr-oauth
+.DS_Store
+tidypopr.Rcheck/
+tidypopr_*.tar.gz
+README.html
+data-raw/cache/
+Rplots.pdf
+docs/
