@@ -18,9 +18,14 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/jmozez/tidypopr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/R-CMD-check.yaml)
-[![lint](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml)
+[![Lint](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/lint.yaml)
+[![Website deploy](https://github.com/jmozez/tidypopr/actions/workflows/vercel.yaml/badge.svg)](https://github.com/jmozez/tidypopr/actions/workflows/vercel.yaml)
+[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/jmozez/tidypopr)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/jmozez/tidypopr/blob/main/LICENSE.md)
+[![Website](https://img.shields.io/badge/website-tidypopr.in4metrix.dev-1A9E93)](https://tidypopr.in4metrix.dev)
+[![Advice with tidyvisor](https://img.shields.io/badge/advice%20with-tidyvisor-1A9E93)](https://tidyvisor.in4metrix.dev)
+[![Maps with tidymapr](https://img.shields.io/badge/maps%20with-tidymapr-11376B)](https://tidymapr.in4metrix.dev)
 <!-- badges: end -->
 
 tidypopr brings population ecology and population genetics into the
@@ -30,16 +35,28 @@ tidyverse: data frames in, tibbles out, with `tidy()`, `glance()`,
 | Topic | Functions | Method |
 |---|---|---|
 | Population growth | `pop_growth()` | Exponential, logistic and Gompertz curves by maximum likelihood, compared by AIC |
+| Growth models | `pop_growth_fit()`, `pop_growth_sim()`, `pop_density_test()`, `pop_gompertz_ss()` | Theta-logistic, Ricker and Beverton-Holt models; parametric bootstrap tests for density dependence; Gompertz state-space model with process and observation error |
 | Matrix models | `pop_matrix()`, `pop_sensitivity()`, `pop_project()` | Growth rate, stable stages, reproductive values, sensitivities, elasticities, R0, generation time; deterministic and stochastic projection (Caswell 2001) |
-| Viability | `pop_pva()` | Risk of quasi-extinction from counts, diffusion approximation with bootstrap limits (Dennis et al. 1991) |
+| Matrix and IPM | `pop_mpm()`, `pop_leslie()`, `pop_life_history()`, `pop_ltre()`, `pop_stoch_lambda()`, `pop_ipm()` | Collections of matrices with survival and reproduction submatrices, Leslie matrices, life history traits, life table response experiments, stochastic growth rate, integral projection models |
+| Viability | `pop_pva()`, `pop_pva_matrix()`, `pop_critical_rate()` | Risk of quasi-extinction from counts, diffusion approximation with bootstrap limits (Dennis et al. 1991); from sequences of matrices; critical rate of environmental change |
 | Mark-recapture | `pop_lincoln()`, `pop_cjs()` | Chapman's abundance estimator; Cormack-Jolly-Seber survival models (Lebreton et al. 1992) |
+| Capture-recapture | `pop_capture()`, `pop_schnabel()`, `pop_closed()`, `pop_jolly_seber()`, `pop_robust_design()` | Schnabel census, closed population models (M0, Mt, Mb, Mh), Jolly-Seber abundance and recruitment, Pollock's robust design |
+| Distance sampling | `pop_distance()` | Half-normal and hazard-rate detection functions for line transects |
+| Metapopulations | `pop_levins()`, `pop_ifm()`, `pop_ifm_sim()`, `pop_metapop_capacity()` | Levins model, incidence function model (Hanski 1994), metapopulation capacity |
+| Harvest | `pop_msy()`, `pop_surplus_production()`, `pop_stock_recruit()`, `pop_harvest_sim()` | Maximum sustainable yield, surplus production, Ricker and Beverton-Holt stock-recruitment, harvest strategy simulation |
 | Population genetics | `pop_hwe()`, `pop_fst()` | Exact and Monte Carlo Hardy-Weinberg tests, heterozygosity; Weir and Cockerham's F-statistics, with bootstrap and pairwise values |
+| Genotypes and differentiation | `pop_genotypes()`, `pop_allele_freq()`, `pop_diversity()`, `pop_differentiation()`, `pop_pairwise()`, `pop_ibd()`, `pop_inbreeding()`, `pop_bottleneck()` | Allele frequencies, diversity, F-statistics and Jost's D, isolation by distance, pedigree inbreeding, heterozygosity-excess bottleneck tests |
+| Ne and drift | `pop_ne_ld()`, `pop_ne_temporal()`, `pop_ne_sex_ratio()`, `pop_wright_fisher()`, `pop_fixation_prob()` | Linkage disequilibrium (Waples and Do 2008), temporal and demographic effective size; Wright-Fisher simulation and fixation probabilities |
+| Eco-evolutionary | `pop_eco_evo_sim()` | Population persistence under a moving phenotypic optimum |
+| Tidymodels | `step_pop_growth_rate()`, `step_pop_density_lags()`, `step_pop_connectivity()`, `pop_time_block_cv()`, `pop_leave_pop_out()`, `median_sym_accuracy()`, `sym_signed_bias()` | Recipe steps, blocked and leave-one-population-out resampling, accuracy metrics for counts, and a parsnip stock-recruitment model |
 | Advice | `pop_advise()`, `pop_interpret()` | Which method, what to check, and plain-language results, also through [tidyvisor](https://tidyvisor.in4metrix.dev/) |
 
 Every method is written in base R and checked in the tests against an
 established package: popbio for matrix models and viability, marked for
 Cormack-Jolly-Seber models, FSA for mark-recapture, HardyWeinberg for exact
-tests and hierfstat for F-statistics.
+tests and hierfstat for F-statistics. The further modules are checked
+against published values, closed-form results and simulated data with
+known true values.
 
 ## Installation
 
@@ -57,6 +74,13 @@ glance(fits)
 autoplot(fits)
 ```
 
+Density-dependent models for the Hudson's Bay lynx trappings, compared by
+AIC:
+
+```{r growth-models}
+pop_growth_fit(lynx_hudson, year, trappings, model = c("exponential", "ricker", "gompertz"))
+```
+
 ## Matrix population models
 
 Teasel is a monocarpic perennial: flowering plants die after setting seed,
@@ -68,6 +92,21 @@ fert[, "flowering"] <- teasel[, "flowering"]
 fit <- pop_matrix(teasel, fertility = fert)
 glance(fit)
 autoplot(fit)
+```
+
+Life history traits for a collection of classic matrices, and the
+stochastic growth rate of mountain golden heather:
+
+```{r mpm}
+pop_life_history(mpm_classics)
+set.seed(1)
+pop_stoch_lambda(mpm_hudsonia, years = 2000)
+```
+
+An integral projection model built from individual size and fate data:
+
+```{r ipm}
+pop_ipm(ipm_plants, size, size_next, surv, fec, n_mesh = 80) |> glance()
 ```
 
 ## Population viability
@@ -88,6 +127,22 @@ cjs <- pop_cjs(dipper, history = ch, model = c("constant", "phi_time", "p_time",
 glance(cjs)
 ```
 
+## Closed populations and distance sampling
+
+```{r capture}
+hares <- pop_capture(snowshoe_hares, ch)
+pop_closed(hares, model = c("M0", "Mt", "Mb", "Mh2"))
+pop_distance(line_transects, distance, effort = 50, truncation = 40,
+             key = c("half_normal", "hazard_rate"))
+```
+
+## Metapopulations and harvest
+
+```{r metapop-harvest}
+pop_levins(metapop_sim, patch, year, occupied)
+pop_msy(model = "logistic", r = 0.4, K = 1000)
+```
+
 ## Population genetics
 
 ```{r genetics}
@@ -95,11 +150,72 @@ pop_fst(reef_fish, genotype, locus, reef, nboot = 1000, seed = 1) |> tail(3)
 pop_fst(reef_fish, genotype, locus, reef, pairwise = TRUE)
 ```
 
+Microsatellite differentiation among the cat colonies of Nancy, and the
+effective size of a simulated population from two temporal samples:
+
+```{r popgen}
+cats <- pop_genotypes(nancy_cats, ind, locus, allele1, allele2, pop = colony)
+pop_differentiation(cats)
+ne <- pop_genotypes(ne_sim, ind, locus, allele1, allele2, pop = sample)
+pop_ne_temporal(ne, generations = 10)
+```
+
+## Tidymodels
+
+Blocked cross-validation keeps whole runs of years together, so a model
+is never assessed on years that sit between its training years:
+
+```{r tidymodels}
+folds <- pop_time_block_cv(lynx_hudson, year, v = 5, gap = 2)
+folds
+```
+
 ## Plain-language results
 
 ```{r advice}
 pop_interpret(fit)
 ```
+
+## Data
+
+| Dataset | Contents | Source | Simulated |
+|---|---|---|---|
+| `teasel` | Stage-classified matrix for teasel (*Dipsacus sylvestris*) | Werner and Caswell (1977), Example 5.2 in Caswell (2001) | No |
+| `grizzly` | Adult female grizzly bears in Yellowstone, 1959-1997 | Eberhardt et al. (1986) and Haroldson (1999), Table 3.1 in Morris and Doak (2002) | No |
+| `dipper` | Capture histories of 294 European dippers | Marzolin; Lebreton et al. (1992), via marked | No |
+| `cultures` | Daily counts from three logistic cultures | Simulated with known growth rates and carrying capacities | Yes |
+| `reef_fish` | Microsatellite genotypes of reef fish | Simulated with known differentiation | Yes |
+| `lynx_hudson` | Hudson's Bay Company lynx trappings, 1821-1934 | Elton and Nicholson (1942), via R's `datasets::lynx` | No |
+| `mpm_classics` | Teasel, killer whale and loggerhead sea turtle matrices | Werner and Caswell (1977); Brault and Caswell (1993); Crowder et al. (1994) | No |
+| `mpm_hudsonia` | Annual matrices for *Hudsonia montana*, 1985-1988 | Frost (1990), via Morris and Doak (2002) and popbio | No |
+| `snowshoe_hares` | Capture histories of 68 snowshoe hares over six days | Otis et al. (1978), via Rcapture | No |
+| `nancy_cats` | Microsatellite genotypes of urban cats in Nancy | Pontier, via adegenet | No |
+| `nancy_coords` | Locations of the Nancy cat colonies | adegenet | No |
+| `ipm_plants` | Plant size, survival and fecundity for an IPM | Simulated | Yes |
+| `line_transects` | Perpendicular detection distances | Simulated | Yes |
+| `metapop_sim` | Patch occupancy over time | Simulated | Yes |
+| `fishery_sim` | Catch and catch per unit effort | Simulated | Yes |
+| `salmon_sim` | Spawners and recruits | Simulated | Yes |
+| `ne_sim` | Temporal genetic samples with known Ne | Simulated | Yes |
+| `pedigree_sim` | Pedigree with known inbreeding coefficients | Constructed | Yes |
+| `robust_sim` | Robust design capture histories | Simulated | Yes |
+
+The true parameter values of every simulated dataset are given on its help
+page, and the scripts that build the data are in `data-raw/`.
+
+## Companion packages
+
+tidypopr works alongside the author's other tidy packages, all optional:
+
+* [tidymapr](https://tidymapr.in4metrix.dev) is the spatial and remote
+  sensing companion. Use it to map tidypopr results, such as patch
+  occupancy, connectivity and isolation by distance, and to bring in the
+  habitat layers that metapopulation and distance sampling analyses need.
+* [tidyvisor](https://tidyvisor.in4metrix.dev) is the advisor that suggests
+  which analysis fits a question and data set, and explains the results.
+  With tidyvisor installed, `tidyvisor::tidyvisor()` hands population data
+  and results to `pop_advise()` and `pop_interpret()`; tidypopr does not
+  need it.
 
 ## Citation
 
