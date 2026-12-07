@@ -6,9 +6,51 @@
 \alias{tidypopr-package}
 \title{tidypopr: Tidy Population Dynamics for Ecology and Genetics}
 \description{
-\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+tidypopr brings ecological and genetic population dynamics into the
+tidyverse and tidymodels. Every user-facing function takes a data frame
+first, uses tidy evaluation for column arguments and returns a tibble
+or a tibble subclass, so analyses read as pipelines.
+}
+\details{
+The package is organised into modules:
+\itemize{
+\item \strong{Growth}: \code{\link[=pop_growth]{pop_growth()}} (exponential, logistic and Gompertz curves by
+maximum likelihood), \code{\link[=pop_growth_fit]{pop_growth_fit()}} (adds theta-logistic, Ricker and
+Beverton-Holt), \code{\link[=pop_growth_sim]{pop_growth_sim()}}, \code{\link[=pop_density_test]{pop_density_test()}} and
+\code{\link[=pop_gompertz_ss]{pop_gompertz_ss()}}.
+\item \strong{Matrix and integral projection models}: \code{\link[=pop_matrix]{pop_matrix()}},
+\code{\link[=pop_sensitivity]{pop_sensitivity()}} and \code{\link[=pop_project]{pop_project()}} for a single matrix;
+\code{\link[=pop_mpm]{pop_mpm()}}, \code{\link[=pop_leslie]{pop_leslie()}}, \code{\link[=pop_life_history]{pop_life_history()}}, \code{\link[=pop_ltre]{pop_ltre()}},
+\code{\link[=pop_stoch_lambda]{pop_stoch_lambda()}} and \code{\link[=pop_ipm]{pop_ipm()}} for collections of matrices.
+\item \strong{Viability}: \code{\link[=pop_pva]{pop_pva()}} (counts) and \code{\link[=pop_pva_matrix]{pop_pva_matrix()}}.
+\item \strong{Capture-recapture}: \code{\link[=pop_lincoln]{pop_lincoln()}}, \code{\link[=pop_cjs]{pop_cjs()}}, \code{\link[=pop_capture]{pop_capture()}},
+\code{\link[=pop_schnabel]{pop_schnabel()}}, \code{\link[=pop_closed]{pop_closed()}}, \code{\link[=pop_jolly_seber]{pop_jolly_seber()}} and
+\code{\link[=pop_robust_design]{pop_robust_design()}}.
+\item \strong{Distance sampling}: \code{\link[=pop_distance]{pop_distance()}}.
+\item \strong{Metapopulations}: \code{\link[=pop_levins]{pop_levins()}}, \code{\link[=pop_ifm]{pop_ifm()}}, \code{\link[=pop_ifm_sim]{pop_ifm_sim()}} and
+\code{\link[=pop_metapop_capacity]{pop_metapop_capacity()}}.
+\item \strong{Harvesting}: \code{\link[=pop_msy]{pop_msy()}}, \code{\link[=pop_surplus_production]{pop_surplus_production()}} and
+\code{\link[=pop_harvest_sim]{pop_harvest_sim()}}.
+\item \strong{Population genetics}: \code{\link[=pop_hwe]{pop_hwe()}}, \code{\link[=pop_fst]{pop_fst()}},
+\code{\link[=pop_genotypes]{pop_genotypes()}}, \code{\link[=pop_allele_freq]{pop_allele_freq()}}, \code{\link[=pop_diversity]{pop_diversity()}},
+\code{\link[=pop_differentiation]{pop_differentiation()}}, \code{\link[=pop_pairwise]{pop_pairwise()}}, \code{\link[=pop_inbreeding]{pop_inbreeding()}},
+\code{\link[=pop_ibd]{pop_ibd()}} and \code{\link[=pop_bottleneck]{pop_bottleneck()}}.
+\item \strong{Effective population size}: \code{\link[=pop_ne_temporal]{pop_ne_temporal()}}, \code{\link[=pop_ne_ld]{pop_ne_ld()}},
+\code{\link[=pop_ne_sex_ratio]{pop_ne_sex_ratio()}}, \code{\link[=pop_ne_harmonic]{pop_ne_harmonic()}} and \code{\link[=pop_ne_variance]{pop_ne_variance()}}.
+\item \strong{Drift, selection and eco-evolutionary dynamics}:
+\code{\link[=pop_wright_fisher]{pop_wright_fisher()}}, \code{\link[=pop_fixation_prob]{pop_fixation_prob()}}, \code{\link[=pop_critical_rate]{pop_critical_rate()}}
+and \code{\link[=pop_eco_evo_sim]{pop_eco_evo_sim()}}.
+\item \strong{tidymodels}: \code{\link[=step_pop_growth_rate]{step_pop_growth_rate()}}, \code{\link[=step_pop_density_lags]{step_pop_density_lags()}},
+\code{\link[=step_pop_connectivity]{step_pop_connectivity()}}, \code{\link[=pop_time_block_cv]{pop_time_block_cv()}},
+\code{\link[=pop_leave_pop_out]{pop_leave_pop_out()}}, \code{\link[=median_sym_accuracy]{median_sym_accuracy()}}, \code{\link[=sym_signed_bias]{sym_signed_bias()}}
+and \code{\link[=pop_stock_recruit]{pop_stock_recruit()}}.
+\item \strong{Advice}: \code{\link[=pop_advise]{pop_advise()}} and \code{\link[=pop_interpret]{pop_interpret()}} give statistical
+advice, with the tidyvisor package.
+\item \strong{Reporting}: \code{tidy()}, \code{glance()}, \code{augment()} and \code{autoplot()}
+methods.
+}
 
-Pipe-friendly tools for population ecology and population genetics. Fits exponential, logistic and Gompertz growth to count time series by maximum likelihood; analyses stage- and age-structured matrix models (population growth rate, stable stage distribution, reproductive values, sensitivities, elasticities, net reproductive rate and generation time; Caswell 2001, ISBN:0878930965) and projects them, deterministically or stochastically; estimates the risk of quasi-extinction from counts with the diffusion approximation (Dennis et al. 1991 \doi{10.2307/1943004}); estimates abundance from mark-recapture (Chapman 1951) and survival with Cormack-Jolly-Seber models (Lebreton et al. 1992 \doi{10.2307/2937171}); and tests Hardy-Weinberg equilibrium exactly (Wigginton et al. 2005 \doi{10.1086/429864}) and estimates F-statistics (Weir and Cockerham 1984 \doi{10.2307/2408641}) from genotypes. Results are tibbles with 'broom' and 'ggplot2' methods, and the 'tidyvisor' statistical advisor explains them. All methods are written in base R.
+All numerical methods are written in base R and \code{stats}.
 }
 \seealso{
 Useful links:
@@ -21,6 +63,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Jimmy Moses \email{jimmy.moses@pnguot.ac.pg} (\href{https://orcid.org/0000-0003-3342-2384}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Jimmy Moses \email{jimmy.moses@pnguot.ac.pg} (\href{https://orcid.org/0000-0003-3342-2384}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}
