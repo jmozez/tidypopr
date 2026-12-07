@@ -3,6 +3,10 @@
 First release. The base build and the extended population models are
 merged into one package.
 
+* Installation instructions now recommend r-universe binaries (no Rtools or Xcode
+  needed on Windows or macOS), and there is a new Installation and
+  troubleshooting article.
+
 ## Base build
 
 * Population growth models (`pop_growth()`): exponential, logistic and
