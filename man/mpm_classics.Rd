@@ -45,6 +45,13 @@ to flowering plants (\eqn{\lambda \approx 2.33}); the killer whale
 (\emph{Caretta caretta}) matrix has five stages, from eggs and hatchlings to
 adults (\eqn{\lambda \approx 0.952})
 and motivated the use of turtle excluder devices in shrimp trawls.
+This is the five-stage matrix of Crowder et al. (1994), which pools the
+novice, remigrant and mature breeders of the seven-stage model of
+Crouse et al. (1987) into one adult stage, so its fecundities are
+4.665 (subadults) and 61.896 (adults); the seven-stage model, with
+fecundities 127, 4 and 80, has \eqn{\lambda \approx 0.945}. The
+values agree with the copy of the Crowder et al. matrix in Donovan and
+Welden (2002, exercise 12).
 Matrix values are taken from the original publications (the teasel and
 killer whale matrices as redistributed in the CRAN package popbio).
 COMPADRE and COMADRE versions of these matrices are released under CC
@@ -53,5 +60,14 @@ BY-SA 4.0 and are not bundled; use \code{\link[=pop_mpm]{pop_mpm()}} to analyse 
 \examples{
 mpm_classics
 pop_life_history(mpm_classics)
+}
+\references{
+Crouse, D. T., Crowder, L. B. and Caswell, H. (1987). A
+stage-based population model for loggerhead sea turtles and
+implications for conservation. \emph{Ecology}, 68, 1412-1423.
+\doi{10.2307/1939225}
+
+Donovan, T. M. and Welden, C. W. (2002). \emph{Spreadsheet Exercises in
+Ecology and Evolution}. Sinauer, Sunderland.
 }
 \keyword{datasets}

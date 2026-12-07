@@ -24,6 +24,10 @@ utils::data("teasel", package = "popbio", envir = environment())
 utils::data("whale", package = "popbio", envir = environment())
 teasel_m <- unclass(as.matrix(teasel))
 whale_m <- unclass(as.matrix(whale))
+# Loggerhead sea turtle: the five-stage matrix of Crowder et al. (1994),
+# lambda 0.952 (values as reproduced by Donovan and Welden 2002, exercise
+# 12). Not the seven-stage Crouse et al. (1987) model, whose fecundities
+# are 127, 4 and 80 and whose lambda is 0.945.
 turtle <- matrix(c(
   0, 0, 0, 4.665, 61.896,
   0.675, 0.703, 0, 0, 0,

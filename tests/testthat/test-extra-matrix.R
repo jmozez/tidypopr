@@ -2,7 +2,7 @@ test_that("pop_mpm() matrices have the published dominant eigenvalues", {
   lam <- function(m) max(Re(eigen(m)$values))
   expect_equal(lam(mpm_classics$A[[1]]), 2.33, tolerance = 1e-2)
   expect_equal(lam(mpm_classics$A[[2]]), 1.025, tolerance = 1e-2)
-  expect_equal(lam(mpm_classics$A[[3]]), 0.952, tolerance = 1e-2)
+  expect_equal(lam(mpm_classics$A[[3]]), 0.9516, tolerance = 1e-4)
   fit <- pop_matrix(mpm_classics$A[[2]])
   expect_equal(glance(fit)$lambda, lam(mpm_classics$A[[2]]), tolerance = 1e-8)
 })
