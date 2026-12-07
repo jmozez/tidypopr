@@ -113,7 +113,6 @@ new_pop_mpm <- function(x = tibble::tibble(A = list()), matrix_col = "A", u_col 
     }
     lapply(x[[col]], check_square_matrix, arg = col)
   }
-  dims <- vapply(x[[matrix_col]], nrow, integer(1))
   if (!is.null(u_col) && !is.null(f_col)) {
     a_sum <- Map(`+`, x[[u_col]], x[[f_col]])
     ok <- vapply(seq_along(a_sum), function(i) {

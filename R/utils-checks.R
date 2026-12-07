@@ -70,7 +70,7 @@ check_positive_number <- function(x, arg = rlang::caller_arg(x), call = rlang::c
     (x > 0 || (allow_zero && x == 0))
   if (!ok) {
     what <- if (allow_zero) "a single non-negative number" else "a single positive number"
-    cli::cli_abort("{.arg {arg}} must be {what}.", call = call)
+    cli::cli_abort(paste0("{.arg {arg}} must be ", what, "."), call = call)
   }
   invisible(x)
 }
@@ -81,7 +81,7 @@ check_probability <- function(x, arg = rlang::caller_arg(x), call = rlang::calle
     if (open) x > 0 && x < 1 else x >= 0 && x <= 1
   if (!ok) {
     range <- if (open) "strictly between 0 and 1" else "between 0 and 1"
-    cli::cli_abort("{.arg {arg}} must be a single number {range}.", call = call)
+    cli::cli_abort(paste0("{.arg {arg}} must be a single number ", range, "."), call = call)
   }
   invisible(x)
 }
