@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  key = "tidypopr",
+  title = "tidypopr: Tidy Population Dynamics for Ecology and Genetics",
+  author = person("Jimmy", "Moses", email = "jimmy.moses@pnguot.ac.pg", comment = c(ORCID = "0000-0003-3342-2384")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://tidypopr.in4metrix.dev/",
+  textVersion = paste0(
+    "Moses, J. (2026). tidypopr: Tidy Population Dynamics for Ecology and Genetics. ",
+    "R package version ", meta$Version, ". https://tidypopr.in4metrix.dev/"
+  )
+)
