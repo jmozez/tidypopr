@@ -31,7 +31,7 @@
 #' proportion for multiple alleles. *Biometrics* 48, 361-372.
 #' \doi{10.2307/2532296}
 #' @examples
-#' pop_hwe(reef_fish, genotype, locus, .by = reef, seed = 1)
+#' pop_hwe(reef_fish, genotype, locus, .by = reef, nsim = 500, seed = 1)
 #' @export
 pop_hwe <- function(data, genotype, locus, .by = NULL, sep = "/", nsim = 2000, seed = NULL) {
   check_df(data)

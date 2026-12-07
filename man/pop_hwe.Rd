@@ -36,7 +36,7 @@ permutation test of the probability of the genotypes given the allele
 counts for more alleles (Guo and Thompson 1992).
 }
 \examples{
-pop_hwe(reef_fish, genotype, locus, .by = reef, seed = 1)
+pop_hwe(reef_fish, genotype, locus, .by = reef, nsim = 500, seed = 1)
 }
 \references{
 Nei M (1978). Estimation of average heterozygosity and genetic distance
