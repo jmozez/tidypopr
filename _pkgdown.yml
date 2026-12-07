@@ -94,18 +94,108 @@ footer:
 
 reference:
   - title: Population growth
+    desc: Growth curves fitted to counts, density dependence and state-space models.
     contents: [pop_growth]
+  - subtitle: Growth models
+    contents:
+      - pop_growth_fit
+      - pop_growth_sim
+      - pop_density_test
+      - pop_gompertz_ss
   - title: Matrix population models
     contents: [pop_matrix, pop_sensitivity, pop_project]
+  - subtitle: Matrix and IPM
+    desc: Matrix model tibbles, Leslie matrices, life history, LTRE, stochastic growth and integral projection models.
+    contents:
+      - pop_mpm
+      - pop_leslie
+      - pop_life_history
+      - pop_ltre
+      - pop_stoch_lambda
+      - pop_ipm
   - title: Population viability
-    contents: [pop_pva]
+    contents: [pop_pva, pop_pva_matrix, pop_critical_rate]
   - title: Mark-recapture
     contents: [pop_lincoln, pop_cjs]
+  - subtitle: Capture-recapture
+    desc: Capture history tibbles, closed and open population models.
+    contents:
+      - pop_capture
+      - pop_schnabel
+      - pop_closed
+      - pop_jolly_seber
+      - pop_robust_design
+  - title: Distance sampling
+    contents: [pop_distance]
+  - title: Metapopulations
+    contents:
+      - pop_levins
+      - pop_ifm
+      - pop_ifm_sim
+      - pop_metapop_capacity
+  - title: Harvest
+    contents:
+      - pop_msy
+      - pop_surplus_production
+      - pop_stock_recruit
+      - pop_stock_recruit_fit
+      - pop_harvest_sim
   - title: Population genetics
     contents: [pop_hwe, pop_fst]
+  - subtitle: Genotypes, diversity and differentiation
+    contents:
+      - pop_genotypes
+      - pop_allele_freq
+      - pop_diversity
+      - pop_differentiation
+      - pop_pairwise
+      - pop_ibd
+      - pop_inbreeding
+      - pop_bottleneck
+  - title: Effective population size and drift
+    contents:
+      - pop_ne_ld
+      - pop_ne_temporal
+      - pop_ne_sex_ratio
+      - pop_wright_fisher
+      - pop_fixation_prob
+  - title: Eco-evolutionary dynamics
+    contents: [pop_eco_evo_sim]
+  - title: Results, tidiers and plots
+    contents:
+      - new_pop_result
+      - tidy.pop_result
+      - autoplot.pop_result
+  - title: Tidymodels
+    desc: Recipe steps, resampling schemes, metrics and parsnip engines for population data.
+    contents:
+      - step_pop_growth_rate
+      - step_pop_density_lags
+      - step_pop_connectivity
+      - pop_time_block_cv
+      - pop_leave_pop_out
+      - median_sym_accuracy
+      - sym_signed_bias
   - title: Statistical advice (tidyvisor)
     contents: [pop_advise]
   - title: Data
     contents: [teasel, grizzly, dipper, cultures, reef_fish]
+  - subtitle: Further datasets
+    desc: Published data and simulated data with known true values.
+    contents:
+      - lynx_hudson
+      - mpm_classics
+      - mpm_hudsonia
+      - snowshoe_hares
+      - nancy_cats
+      - nancy_coords
+      - ipm_plants
+      - line_transects
+      - metapop_sim
+      - fishery_sim
+      - salmon_sim
+      - ne_sim
+      - pedigree_sim
+      - robust_sim
   - title: Methods from other packages
     contents: [reexports]
