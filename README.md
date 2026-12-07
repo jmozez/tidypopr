@@ -53,10 +53,30 @@ with known true values.
 
 ## Installation
 
+The quickest and most reliable way to install `tidypopr` is from r-universe,
+which serves ready-made binaries for Windows and macOS. You do not need
+Rtools, Xcode or a compiler:
+
 ``` r
-# install.packages("remotes")
-remotes::install_github("jmozez/tidypopr")
+install.packages(
+  "tidypopr",
+  repos = c("https://jmozez.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
+
+Listing both repositories means every dependency also arrives as a binary.
+Binaries are built for the current R release and the one before it, so
+update R first if you are more than a release behind (the minimum is R 4.1.0).
+`tidypopr` is pure R, so even a source install needs no compiler. If anything
+goes wrong, see [Installation and
+troubleshooting](https://tidypopr.in4metrix.dev/articles/installation.html).
+
+**For developers only:** installing from GitHub with
+`pak::pak("jmozez/tidypopr")` or `remotes::install_github("jmozez/tidypopr")`
+builds from source. On Windows that needs
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/), and on macOS it
+needs the Xcode command-line tools (and gfortran for some packages). Most
+users should use the r-universe line above instead.
 
 ## Population growth
 
