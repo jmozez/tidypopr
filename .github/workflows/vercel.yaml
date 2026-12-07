@@ -19,7 +19,7 @@ jobs:
     if: ${{ github.repository == 'jmozez/tidypopr' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
     env:
       VERCEL_ORG_ID: team_sQKBoVytwZq7ergPfB5Er8ZR
-      VERCEL_PROJECT_ID: prj_HjCRYGJ41fFPCnq57Be7rcK1FHQl
+      VERCEL_PROJECT_ID: prj_I5ShF4jFn9al3qRycSUrZ159WOiA
     steps:
       - uses: actions/checkout@v7
         with:
