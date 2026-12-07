@@ -229,6 +229,6 @@ tidypopr is part of a family of packages with
 [tidyvisor](https://tidyvisor.in4metrix.dev/),
 [tidyepidemio](https://tidyepidemio.in4metrix.dev/),
 [tidymetr](https://tidymetr.in4metrix.dev/),
-[tidyinvasion](https://tidyinvasion.in4metrix.dev/),
+[tidyinvadr](https://tidyinvadr.in4metrix.dev/),
 [tidybiotek](https://tidybiotek.in4metrix.dev/) and
 [tidysoilr](https://tidysoilr.in4metrix.dev/).
