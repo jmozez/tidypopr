@@ -1,0 +1,146 @@
+---
+title: "Get started with tidypopr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with tidypopr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4, dpi = 110, message = FALSE)
+```
+
+tidypopr answers the classic questions of population ecology and
+population genetics with tidy data frames in and tibbles out. This article
+walks through each with the data that come with the package.
+
+```{r}
+library(tidypopr)
+```
+
+## How fast is a population growing?
+
+`pop_growth()` fits exponential, logistic and Gompertz curves by maximum
+likelihood. Counts are usually noisier than a Poisson model allows, so the
+standard errors are widened by the estimated dispersion. The `cultures`
+data are simulated, so the true values are known: r = 0.6, 0.45 and 0.8
+per day, K = 400, 550 and 300.
+
+```{r}
+fits <- pop_growth(cultures, day, count, .by = culture)
+fits[c("culture", "model", "r", "r_low", "r_high", "K", "delta_aic")]
+autoplot(fits)
+```
+
+Logistic and Gompertz curves differ mainly in where the growth is fastest.
+When they are within 2 AIC units, the data cannot tell them apart.
+
+## Which life stages matter? Matrix models
+
+A projection matrix holds the probability of moving from each stage
+(column) to each stage (row) in a year, and the fertilities. For teasel,
+flowering plants die after setting seed, so the fertilities are the last
+column.
+
+```{r}
+fert <- teasel * 0
+fert[, "flowering"] <- teasel[, "flowering"]
+fit <- pop_matrix(teasel, fertility = fert)
+glance(fit)
+fit
+```
+
+Elasticities give the proportional change in the growth rate for a
+proportional change in each transition; they sum to one.
+
+```{r}
+pop_sensitivity(fit) |> head(5)
+autoplot(fit)
+```
+
+Environmental variation lowers long-run growth. Projecting with matrices
+drawn at random from good and bad years estimates the stochastic growth
+rate:
+
+```{r}
+proj <- pop_project(list(teasel, teasel * 0.6), n0 = c(100, 0, 0, 0, 0, 0), time = 100, nsim = 200, seed = 1)
+glance(proj)
+```
+
+## What is the risk of decline? Viability from counts
+
+`pop_pva()` estimates the mean and variance of the yearly log growth rate
+from counts and turns them into the probability of falling to a threshold
+(the diffusion approximation of Dennis et al. 1991). For the Yellowstone
+grizzly bears, the risk of falling to 20 adult females:
+
+```{r}
+risk <- pop_pva(grizzly, year, count, threshold = 20, horizon = 100, seed = 1)
+glance(risk)[c("mu", "mu_low", "mu_high", "sigma2", "prob_horizon")]
+autoplot(risk)
+```
+
+The best estimate of the risk is small, but the band is wide: 39 counts
+cannot tell whether the population is growing or declining.
+
+## How many animals, and how many survive?
+
+Chapman's estimator from one mark-recapture study:
+
+```{r}
+pop_lincoln(marked = 200, caught = 150, recaptured = 30)
+```
+
+Cormack-Jolly-Seber models estimate apparent survival and recapture from
+capture histories. A flood in 1983 is thought to have lowered the survival
+of European dippers:
+
+```{r}
+cjs <- pop_cjs(dipper, history = ch, model = c("constant", "phi_time"))
+glance(cjs)
+cjs[cjs$model == "phi_time", ]
+autoplot(cjs)
+```
+
+## Is a population in Hardy-Weinberg equilibrium, and how structured is it?
+
+```{r}
+hwe <- pop_hwe(reef_fish, genotype, locus, .by = reef, seed = 1)
+head(hwe)
+```
+
+Weir and Cockerham's F-statistics, with a bootstrap over loci, and
+pairwise between reefs:
+
+```{r}
+pop_fst(reef_fish, genotype, locus, reef, nboot = 1000, seed = 1) |> tail(1)
+pop_fst(reef_fish, genotype, locus, reef, pairwise = TRUE)
+```
+
+## Advice and plain-language results
+
+```{r}
+pop_advise(dipper, "mark_recapture")
+pop_interpret(cjs)
+```
+
+With the tidyvisor package installed, `tidyvisor::tidyvisor()` gives the
+same advice for any package of the family.
+
+## References
+
+Caswell H (2001). *Matrix Population Models*, 2nd edition. Sinauer.
+
+Dennis B, Munholland PL, Scott JM (1991). Estimation of growth and
+extinction parameters for endangered species. *Ecological Monographs* 61,
+115-143.
+
+Lebreton J-D, Burnham KP, Clobert J, Anderson DR (1992). Modeling survival
+and testing biological hypotheses using marked animals. *Ecological
+Monographs* 62, 67-118.
+
+Morris WF, Doak DF (2002). *Quantitative Conservation Biology*. Sinauer.
+
+Weir BS, Cockerham CC (1984). Estimating F-statistics for the analysis of
+population structure. *Evolution* 38, 1358-1370.
