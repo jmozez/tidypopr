@@ -15,7 +15,7 @@ A tibble with 600 rows and 6 columns:
 }
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 metapop_sim

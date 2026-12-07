@@ -9,7 +9,7 @@ A tibble with 40 rows and 3 columns, \code{year}, \code{spawners} and
 \code{recruits}.
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 salmon_sim

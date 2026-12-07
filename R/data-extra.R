@@ -175,7 +175,7 @@
 #'   growth \eqn{z' \sim N(0.9 + 0.75z, 0.5^2)}; seeds
 #'   \eqn{\log f(z) = -2 + 0.9z}; recruit size \eqn{N(1.5, 0.5^2)};
 #'   establishment probability 0.02. 600 adults with
-#'   \eqn{z \sim N(3.5, 1.2^2)}. Built by `data-raw/make_data.R`.
+#'   \eqn{z \sim N(3.5, 1.2^2)}. Built by `data-raw/extra-datasets.R`.
 #' @source Simulated.
 #' @examples
 #' ipm_plants
@@ -191,7 +191,7 @@
 #'   0.8 between primary periods, 50 new recruits entering at each later
 #'   period (so true abundances are about 200, 210, 218, 224 and 229) and
 #'   capture probability 0.3 on every secondary occasion.
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' pop_robust_design(pop_capture(robust_sim, ch), primary = rep(1:5, each = 4))
 "robust_sim"
@@ -205,7 +205,7 @@
 #' @details True values: density 0.002 animals per square metre (20 per
 #'   hectare), half-normal detection with \eqn{\sigma = 15} m, animals
 #'   distributed uniformly to 60 m from the line.
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' pop_distance(line_transects, distance, effort = 5000, truncation = 40)
 "line_transects"
@@ -226,7 +226,7 @@
 #' @details True values: \eqn{\alpha = 1} per km, area exponent
 #'   \eqn{x = 1}, emigration scaling \eqn{b = 0.5}, \eqn{e = 0.3}
 #'   (\eqn{A_0 = 0.3} ha), \eqn{y^2 = 10}, with the rescue effect.
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' metapop_sim
 "metapop_sim"
@@ -247,7 +247,7 @@
 #' @details True values: \eqn{N = N_e = 200} diploid individuals with
 #'   random union of gametes and free recombination, eight starting alleles
 #'   per locus, 30 generations of burn-in before the first sample.
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' pop_ne_temporal(pop_genotypes(ne_sim, ind, locus, allele1, allele2, pop = sample),
 #'                 generations = 10)
@@ -263,7 +263,7 @@
 #' @details True values: \eqn{r = 0.4}, \eqn{K = 10000} t, catchability
 #'   \eqn{q = 0.0005}, starting biomass \eqn{K}, log-normal CPUE error with
 #'   standard deviation 0.1. So MSY = 1000 t and \eqn{B_{MSY}} = 5000 t.
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' fishery_sim
 "fishery_sim"
@@ -276,7 +276,7 @@
 #'   `recruits`.
 #' @details True values: Ricker \eqn{R = 4 S e^{-0.001 S}} with log-normal
 #'   error (standard deviation 0.4).
-#' @source Simulated (`data-raw/make_data.R`).
+#' @source Simulated (`data-raw/extra-datasets.R`).
 #' @examples
 #' salmon_sim
 "salmon_sim"

@@ -8,7 +8,7 @@
 A tibble with 2 columns, \code{id} and \code{distance}.
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 line_transects

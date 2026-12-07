@@ -14,7 +14,7 @@ A tibble with 2400 rows and 5 columns:
 }
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 ne_sim

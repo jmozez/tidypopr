@@ -1,18 +1,17 @@
-# Build the datasets shipped with tidypopr.
+# Build the further datasets shipped with tidypopr. Run from the package
+# root after data-raw/datasets.R, which builds teasel, grizzly, dipper,
+# cultures and reef_fish.
 #
 # Real data are taken from the original publications as redistributed in
-# base R and in the CRAN packages popbio, marked, Rcapture and adegenet
+# base R and in the CRAN packages popbio, Rcapture and adegenet
 # (needed only to rebuild the data). Simulated data use fixed seeds and
-# their true parameter values are documented in R/data.R.
+# their true parameter values are documented in R/data-extra.R.
 
 library(tibble)
 
 # ---- real data --------------------------------------------------------------
 
 lynx_hudson <- tibble(year = 1821:1934, trappings = as.numeric(datasets::lynx))
-
-utils::data("grizzly", package = "popbio", envir = environment())
-grizzly_yellowstone <- tibble(year = as.integer(grizzly$year), females = as.integer(grizzly$N))
 
 split_uf <- function(a, f_cells) {
   f <- a * 0
@@ -59,9 +58,6 @@ mpm_hudsonia <- tibble(
 mpm_hudsonia$A <- unname(mpm_hudsonia$A)
 mpm_hudsonia$U <- unname(mpm_hudsonia$U)
 mpm_hudsonia$F <- unname(mpm_hudsonia$F)
-
-utils::data("dipper", package = "marked", envir = environment())
-dipper <- tibble(ch = as.character(dipper$ch), sex = as.character(dipper$sex))
 
 utils::data("hare", package = "Rcapture", envir = environment())
 snowshoe_hares <- tibble(ch = apply(hare, 1, paste, collapse = ""))
@@ -218,7 +214,7 @@ pedigree_sim <- tibble(
 )
 
 usethis::use_data(
-  lynx_hudson, grizzly_yellowstone, mpm_classics, mpm_hudsonia, dipper, snowshoe_hares,
+  lynx_hudson, mpm_classics, mpm_hudsonia, snowshoe_hares,
   nancy_cats, nancy_coords, ipm_plants, robust_sim, line_transects, metapop_sim, ne_sim,
   fishery_sim, salmon_sim, pedigree_sim,
   overwrite = TRUE, compress = "xz"

@@ -9,7 +9,7 @@ A tibble with 35 rows and 3 columns, \code{year}, \code{catch} (tonnes)
 and \code{cpue}.
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 fishery_sim

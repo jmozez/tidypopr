@@ -8,7 +8,7 @@
 A tibble with 1 column, \code{ch}, of 20-occasion capture histories.
 }
 \source{
-Simulated (\code{data-raw/make_data.R}).
+Simulated (\code{data-raw/extra-datasets.R}).
 }
 \usage{
 robust_sim

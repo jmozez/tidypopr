@@ -30,7 +30,7 @@ True values: survival \eqn{\mathrm{logit}\, s(z) = -1 + 0.8z};
 growth \eqn{z' \sim N(0.9 + 0.75z, 0.5^2)}; seeds
 \eqn{\log f(z) = -2 + 0.9z}; recruit size \eqn{N(1.5, 0.5^2)};
 establishment probability 0.02. 600 adults with
-\eqn{z \sim N(3.5, 1.2^2)}. Built by \code{data-raw/make_data.R}.
+\eqn{z \sim N(3.5, 1.2^2)}. Built by \code{data-raw/extra-datasets.R}.
 }
 \examples{
 ipm_plants
