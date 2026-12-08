@@ -1,0 +1,10 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/installation: installation.html
+  tidypopr: tidypopr.html
+last_built: 2026-12-08T07:49Z
+urls:
+  reference: https://tidypopr.in4metrix.dev/reference
+  article: https://tidypopr.in4metrix.dev/articles
