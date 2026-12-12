@@ -22,3 +22,4 @@
 ^tidypopr\.Rcheck$
 ^tidypopr.*\.tar\.gz$
 ^Rplots\.pdf$
+^CITATION\.cff$
