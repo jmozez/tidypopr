@@ -20,6 +20,7 @@ MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/jmoz
 tidyvisor](https://img.shields.io/badge/advice%20with-tidyvisor-1A9E93)](https://tidyvisor.in4metrix.dev)
 [![Maps with
 tidymapr](https://img.shields.io/badge/maps%20with-tidymapr-11376B)](https://tidymapr.in4metrix.dev)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25145006.svg)](https://doi.org/10.5281/zenodo.25145006)
 <!-- badges: end -->
 
 tidypopr brings population ecology and population genetics into the
