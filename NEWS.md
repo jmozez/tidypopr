@@ -3,6 +3,10 @@
 First release. The base build and the extended population models are
 merged into one package.
 
+* tidypopr now needs recipes 1.0.9 or later, not 1.1.0, so it installs on
+  the R that Ubuntu 24.04 and Debian ship. It uses no recipes feature newer
+  than 1.0.9.
+
 * Installation instructions now recommend r-universe binaries (no Rtools or Xcode
   needed on Windows or macOS), and there is a new Installation and
   troubleshooting article.
